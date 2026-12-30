@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,12 +43,7 @@ body {
   isolation: isolate;
 }
 
-/*
-  COLLAGE
-
-  The layout exists immediately in CSS.
-  Images are not repositioned by JavaScript.
-*/
+/* COLLAGE */
 
 .collage {
   position: absolute;
@@ -113,12 +107,7 @@ body {
   z-index: 30;
 }
 
-/*
-  PERMANENT IMAGE POSITIONS
-
-  These values are never modified.
-  Each image has one assigned position.
-*/
+/* PERMANENT IMAGE POSITIONS */
 
 /* TOP ROW */
 
@@ -315,113 +304,113 @@ body {
 
   <a class="tile p01" href="page2-1.html">
     <img src="guillem.jpg" alt="Guillem"
-         decoding="async" fetchpriority="high">
+         loading="eager" decoding="sync" fetchpriority="high">
   </a>
 
   <a class="tile p02" href="page2-2.html">
     <img src="body.jpg" alt="Body"
-         decoding="async" fetchpriority="high">
+         loading="eager" decoding="sync" fetchpriority="high">
   </a>
 
   <a class="tile p03" href="page2-3.html">
     <img src="jamie.jpg" alt="Jamie"
-         decoding="async" fetchpriority="high">
+         loading="eager" decoding="sync" fetchpriority="high">
   </a>
 
   <a class="tile p04" href="page2-4.html">
     <img src="abreale1.jpg" alt="Abreale 1"
-         decoding="async" fetchpriority="high">
+         loading="eager" decoding="sync" fetchpriority="high">
   </a>
 
   <a class="tile p05" href="page2-5.html">
     <img src="light1.jpg" alt="Light 1"
-         decoding="async" fetchpriority="high">
+         loading="eager" decoding="sync" fetchpriority="high">
   </a>
 
   <!-- MIDDLE ROW -->
 
   <a class="tile p06" href="page2-6.html">
     <img src="annecy.jpg" alt="Annecy"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p07" href="page2-7.html">
     <img src="paris.jpg" alt="Paris"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p08" href="page2-8.html">
     <img src="spiral.jpg" alt="Spiral"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p09" href="page2-9.html">
     <img src="abreale2.jpg" alt="Abreale 2"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p10" href="page2-10.html">
     <img src="soho.jpg" alt="Soho"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p11" href="page2-11.html">
     <img src="abreale3.jpg" alt="Abreale 3"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <!-- BOTTOM SECTION -->
 
   <a class="tile p12" href="page2-12.html">
     <img src="abreale4.jpg" alt="Abreale 4"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p13" href="page2-13.html">
     <img src="poles.jpg" alt="Poles"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p14" href="page2-14.html">
     <img src="light2.jpg" alt="Light 2"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p15" href="page2-15.html">
     <img src="abreale6.jpg" alt="Abreale 6"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p16" href="page2-16.html">
     <img src="amsterdam.jpg" alt="Amsterdam"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p17" href="page2-21.html">
     <img src="nyc.jpg" alt="NYC"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <!-- BOTTOM STRIP -->
 
   <a class="tile p18" href="page2-17.html">
     <img src="morris.jpg" alt="Morris"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p19" href="page2-18.html">
     <img src="abreale5.jpg" alt="Abreale 5"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p20" href="page2-19.html">
     <img src="ice.jpg" alt="Ice"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
   <a class="tile p21" href="page2-20.html">
     <img src="abreale7.jpg" alt="Abreale 7"
-         decoding="async">
+         loading="eager" decoding="sync">
   </a>
 
 </div>
@@ -439,36 +428,60 @@ const images = Array.from(
   collage.querySelectorAll("img")
 );
 
-/*
-  IMAGE PRELOADING
+/* WAIT FOR EVERY FULLY DECODED PHOTOGRAPH */
 
-  Wait until every image has finished loading
-  or has reported an error.
+async function waitForImage(img) {
+  img.loading = "eager";
+  img.decoding = "sync";
 
-  The collage becomes visible all at once.
-*/
+  await img.decode();
 
-function waitForImage(img) {
-  return new Promise(resolve => {
+  if (!img.complete || img.naturalWidth === 0) {
+    throw new Error("Could not load " + img.src);
+  }
+}
 
-    if (img.complete) {
-      resolve();
-      return;
-    }
+async function waitForAllImages() {
 
-    img.addEventListener(
-      "load",
-      resolve,
-      { once: true }
-    );
+  for (const image of images) {
+    await waitForImage(image);
+  }
 
-    img.addEventListener(
-      "error",
-      resolve,
-      { once: true }
-    );
-
+  await new Promise(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
   });
+}
+
+function showCollageLoadError(error) {
+
+  console.error("INTEGUMENTS collage:", error);
+
+  if (document.getElementById("collage-load-retry")) return;
+
+  const retry = document.createElement("button");
+
+  retry.id = "collage-load-retry";
+  retry.type = "button";
+  retry.textContent = "Images could not load. Retry";
+
+  Object.assign(retry.style, {
+    position: "fixed",
+    zIndex: "10000",
+    left: "50%",
+    top: "50%",
+    transform: "translate(-50%, -50%)",
+    background: "#000",
+    color: "#fff",
+    border: "none",
+    padding: "14px 22px",
+    cursor: "pointer",
+    fontFamily: "Arial, sans-serif",
+    fontSize: "14px"
+  });
+
+  retry.addEventListener("click", () => window.location.reload());
+
+  document.body.appendChild(retry);
 }
 
 /* ORIGINAL COLOR PALETTES */
@@ -634,11 +647,7 @@ function startColorCycle() {
   requestAnimationFrame(animateColors);
 }
 
-/*
-  CLEAR OLD NAVIGATION FLAGS
-
-  No arrival state changes tile positions.
-*/
+/* CLEAR OLD NAVIGATION FLAGS */
 
 function clearArrivalFlags() {
   try {
@@ -662,12 +671,7 @@ function clearArrivalFlags() {
 
 clearArrivalFlags();
 
-/*
-  SHOW COLLAGE ONLY AFTER IMAGES LOAD.
-
-  No temporary incorrect arrangement.
-  No fade from a different layout.
-*/
+/* REVEAL ALL IMAGES SIMULTANEOUSLY */
 
 let collageReady = false;
 
@@ -682,22 +686,9 @@ function revealCollage() {
   startColorCycle();
 }
 
-Promise.all(
-  images.map(waitForImage)
-).then(revealCollage);
-
-/*
-  FALLBACK
-
-  Avoid an indefinitely blank screen if
-  an image request stalls.
-*/
-
-setTimeout(() => {
-  if (!collageReady) {
-    revealCollage();
-  }
-}, 8000);
+waitForAllImages()
+  .then(revealCollage)
+  .catch(showCollageLoadError);
 
 /* DISABLE SCROLL RESTORATION */
 
@@ -706,21 +697,6 @@ if ("scrollRestoration" in history) {
 }
 
 window.scrollTo(0, 0);
-
-/*
-  BROWSER BACK/FORWARD CACHE
-
-  The collage remains in the same order
-  when returning from an image page.
-*/
-
-window.addEventListener("pageshow", () => {
-
-  if (images.every(img => img.complete)) {
-    revealCollage();
-  }
-
-});
 
 </script>
 
