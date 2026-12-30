@@ -9,6 +9,30 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 
+  <!-- PRELOAD ALL COLLAGE PHOTOGRAPHS -->
+
+  <link rel="preload" as="image" href="guillem.jpg">
+  <link rel="preload" as="image" href="body.jpg">
+  <link rel="preload" as="image" href="jamie.jpg">
+  <link rel="preload" as="image" href="abreale1.jpg">
+  <link rel="preload" as="image" href="light1.jpg">
+  <link rel="preload" as="image" href="annecy.jpg">
+  <link rel="preload" as="image" href="paris.jpg">
+  <link rel="preload" as="image" href="spiral.jpg">
+  <link rel="preload" as="image" href="abreale2.jpg">
+  <link rel="preload" as="image" href="soho.jpg">
+  <link rel="preload" as="image" href="abreale3.jpg">
+  <link rel="preload" as="image" href="abreale4.jpg">
+  <link rel="preload" as="image" href="poles.jpg">
+  <link rel="preload" as="image" href="light2.jpg">
+  <link rel="preload" as="image" href="abreale6.jpg">
+  <link rel="preload" as="image" href="amsterdam.jpg">
+  <link rel="preload" as="image" href="morris.jpg">
+  <link rel="preload" as="image" href="abreale5.jpg">
+  <link rel="preload" as="image" href="ice.jpg">
+  <link rel="preload" as="image" href="abreale7.jpg">
+  <link rel="preload" as="image" href="nyc.jpg">
+
   <style>
     :root {
       --integuments-red: #E60000;
@@ -27,10 +51,11 @@
   <main class="homepage">
     <a
       class="logo-link"
-      href="page1.html"
+      href="page1.html?v=seamless-20261230"
       aria-label="Enter INTEGUMENTS"
     >
       <div class="logo-container" id="logo-container">
+
         <img
           src="integuments-logo.png"
           alt="INTEGUMENTS"
@@ -43,49 +68,9 @@
           id="glitch-layer"
           aria-hidden="true"
         ></div>
+
       </div>
     </a>
   </main>
-
-  <!-- PRELOAD ALL COLLAGE PHOTOGRAPHS -->
-
-  <script>
-    window.addEventListener("load", () => {
-
-      const collageFiles = [
-        "guillem.jpg",
-        "body.jpg",
-        "jamie.jpg",
-        "abreale1.jpg",
-        "light1.jpg",
-        "annecy.jpg",
-        "paris.jpg",
-        "spiral.jpg",
-        "abreale2.jpg",
-        "soho.jpg",
-        "abreale3.jpg",
-        "abreale4.jpg",
-        "poles.jpg",
-        "light2.jpg",
-        "abreale6.jpg",
-        "amsterdam.jpg",
-        "nyc.jpg",
-        "morris.jpg",
-        "abreale5.jpg",
-        "ice.jpg",
-        "abreale7.jpg"
-      ];
-
-      window.integumentsPreload = collageFiles.map(src => {
-        const image = new Image();
-        image.decoding = "async";
-        image.fetchPriority = "low";
-        image.src = src;
-        return image;
-      });
-
-    }, { once: true });
-  </script>
-
 </body>
 </html>
