@@ -228,89 +228,89 @@ body{
   <div class="collage" id="collage">
 
     <div class="tile p01">
-      <img src="guillem.jpg" alt="Guillem">
+      <img src="guillem.jpg" alt="Guillem" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p02">
-      <img src="body.jpg" alt="Body">
+      <img src="body.jpg" alt="Body" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p03">
-      <img src="jamie.jpg" alt="Jamie">
+      <img src="jamie.jpg" alt="Jamie" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p04">
-      <img src="abreale1.jpg" alt="Abreale 1">
+      <img src="abreale1.jpg" alt="Abreale 1" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p05">
-      <img src="light1.jpg" alt="Light 1">
+      <img src="light1.jpg" alt="Light 1" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p06">
-      <img src="annecy.jpg" alt="Annecy">
+      <img src="annecy.jpg" alt="Annecy" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p07">
-      <img src="paris.jpg" alt="Paris">
+      <img src="paris.jpg" alt="Paris" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p08">
-      <img src="spiral.jpg" alt="Spiral">
+      <img src="spiral.jpg" alt="Spiral" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p09">
-      <img src="abreale2.jpg" alt="Abreale 2">
+      <img src="abreale2.jpg" alt="Abreale 2" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p10">
-      <img src="soho.jpg" alt="Soho">
+      <img src="soho.jpg" alt="Soho" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p11">
-      <img src="abreale3.jpg" alt="Abreale 3">
+      <img src="abreale3.jpg" alt="Abreale 3" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p12">
-      <img src="abreale4.jpg" alt="Abreale 4">
+      <img src="abreale4.jpg" alt="Abreale 4" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p13">
-      <img src="poles.jpg" alt="Poles">
+      <img src="poles.jpg" alt="Poles" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p14">
-      <img src="light2.jpg" alt="Light 2">
+      <img src="light2.jpg" alt="Light 2" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p15">
-      <img src="abreale6.jpg" alt="Abreale 6">
+      <img src="abreale6.jpg" alt="Abreale 6" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p16">
-      <img src="amsterdam.jpg" alt="Amsterdam">
+      <img src="amsterdam.jpg" alt="Amsterdam" loading="eager" decoding="sync">
     </div>
 
-    <!-- CORRECTED BOTTOM FIVE IMAGE ASSIGNMENTS -->
+    <!-- BOTTOM FIVE IMAGE ASSIGNMENTS -->
 
     <div class="tile p17">
-      <img src="morris.jpg" alt="Morris">
+      <img src="morris.jpg" alt="Morris" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p18">
-      <img src="abreale5.jpg" alt="Abreale 5">
+      <img src="abreale5.jpg" alt="Abreale 5" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p19">
-      <img src="ice.jpg" alt="Ice">
+      <img src="ice.jpg" alt="Ice" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p20">
-      <img src="abreale7.jpg" alt="Abreale 7">
+      <img src="abreale7.jpg" alt="Abreale 7" loading="eager" decoding="sync">
     </div>
 
     <div class="tile p21">
-      <img src="nyc.jpg" alt="NYC">
+      <img src="nyc.jpg" alt="NYC" loading="eager" decoding="sync">
     </div>
 
   </div>
@@ -370,18 +370,59 @@ function fitIntroTitle(){
   updateVisuals();
 }
 
-/* IMAGE LOADING */
+/* WAIT FOR EVERY FULLY DECODED PHOTOGRAPH */
 
-function waitForImage(img){
-  return new Promise(resolve=>{
-    if(img.complete){
-      resolve();
-      return;
-    }
+async function waitForImage(img) {
+  img.loading = "eager";
+  img.decoding = "sync";
 
-    img.addEventListener("load",resolve,{once:true});
-    img.addEventListener("error",resolve,{once:true});
+  await img.decode();
+
+  if (!img.complete || img.naturalWidth === 0) {
+    throw new Error("Could not load " + img.src);
+  }
+}
+
+async function waitForAllImages() {
+
+  for (const image of images) {
+    await waitForImage(image);
+  }
+
+  await new Promise(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
   });
+}
+
+function showCollageLoadError(error) {
+  console.error("INTEGUMENTS collage:", error);
+
+  if (document.getElementById("collage-load-retry")) return;
+
+  const retry = document.createElement("button");
+
+  retry.id = "collage-load-retry";
+  retry.type = "button";
+  retry.textContent = "Images could not load. Retry";
+
+  Object.assign(retry.style, {
+    position: "fixed",
+    zIndex: "10000",
+    left: "50%",
+    top: "50%",
+    transform: "translate(-50%, -50%)",
+    background: "#000",
+    color: "#fff",
+    border: "none",
+    padding: "14px 22px",
+    cursor: "pointer",
+    fontFamily: "Arial, sans-serif",
+    fontSize: "14px"
+  });
+
+  retry.addEventListener("click", () => window.location.reload());
+
+  document.body.appendChild(retry);
 }
 
 /* ORIGINAL COLOR PALETTES */
@@ -563,7 +604,9 @@ function getScrollProgress(){
 
 function updateVisuals(){
 
-  const p=smoothstep(currentProgress);
+  const visualProgress=imagesReady?currentProgress:0;
+
+  const p=smoothstep(visualProgress);
 
   const reveal=smoothstep(
     clamp((p-.04)/.94,0,1)
@@ -579,14 +622,14 @@ function updateVisuals(){
 
   intro.style.opacity=1-reveal;
 
-  const titleMove=-currentProgress*35;
+  const titleMove=-visualProgress*35;
 
   introTitle.style.transform=
     `translateY(${titleMove}px) scaleX(${titleScale})`;
 
   introTitle.style.opacity=
     1-smoothstep(
-      clamp(currentProgress/.75,0,1)
+      clamp(visualProgress/.75,0,1)
     );
 
   const fullyRevealed=reveal>.995;
@@ -622,7 +665,7 @@ function updateVisuals(){
       }catch(error){}
 
       window.location.replace(
-        "page2.html?v=collage-layout-20261015"
+        "page2.html?v=collage-layout-20261015-loadfix1"
       );
 
     },450);
@@ -699,9 +742,7 @@ window.addEventListener(
 
 /* IMAGE PRELOADING */
 
-Promise.all(
-  images.map(waitForImage)
-).then(()=>{
+waitForAllImages().then(()=>{
 
   imagesReady=true;
 
@@ -714,7 +755,7 @@ Promise.all(
     startColorCycle();
   }
 
-});
+}).catch(showCollageLoadError);
 
 /* START SCROLL ANIMATION */
 
