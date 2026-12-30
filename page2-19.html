@@ -1043,7 +1043,9 @@ function startSeamlessReturn(){
         );
       }catch(error){}
 
-      window.location.replace("page2.html");
+      import("./seamless-return.js")
+  .then(module => module.finishReturn())
+  .catch(console.error);
     }
   }
 
