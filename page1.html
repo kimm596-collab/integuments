@@ -6,76 +6,77 @@
 <title>INTEGUMENTS — Opening</title>
 
 <style>
-*{
-  box-sizing:border-box;
+
+* {
+  box-sizing: border-box;
 }
 
-html,body{
-  margin:0;
-  width:100%;
-  min-height:100%;
-  background:#1e1e1e;
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #1e1e1e;
 }
 
-html{
-  scroll-behavior:auto;
-  overscroll-behavior-y:none;
+html {
+  scroll-behavior: auto;
+  overscroll-behavior-y: none;
 }
 
-body{
-  height:240vh;
-  height:240dvh;
-  overflow-x:hidden;
-  overscroll-behavior-y:none;
+body {
+  height: 240vh;
+  height: 240dvh;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
 }
 
 /* FIXED FULL-SCREEN PAGE */
 
-.page1{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100vh;
-  height:100dvh;
-  overflow:hidden;
-  background:#1e1e1e;
-  isolation:isolate;
+.page1 {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #1e1e1e;
+  isolation: isolate;
 }
 
 /* ORIGINAL RED INTRO */
 
-.intro{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  width:100%;
-  height:100%;
-  background:#E60000;
-  overflow:hidden;
-  will-change:opacity;
+.intro {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  background: #E60000;
+  overflow: hidden;
+  will-change: opacity;
 }
 
 /* ORIGINAL TITLE POSITION */
 
-.title-position{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:3%;
-  height:auto;
-  overflow:visible;
-  pointer-events:none;
+.title-position {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
 }
 
 /* ORIGINAL MATTE EMBOSSED TITLE */
 
-.intro-title{
-  position:relative;
-  display:block;
-  width:max-content;
-  max-width:none;
-  margin:0;
-  padding:0;
+.intro-title {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 
   font-family:
     "Helvetica Neue Condensed Bold",
@@ -85,14 +86,14 @@ body{
     Arial,
     sans-serif;
 
-  font-weight:900;
-  font-stretch:condensed;
-  font-size:clamp(100px,18vw,400px);
-  line-height:.82;
-  letter-spacing:-.065em;
-  white-space:nowrap;
+  font-weight: 900;
+  font-stretch: condensed;
+  font-size: clamp(100px, 18vw, 400px);
+  line-height: .82;
+  letter-spacing: -.065em;
+  white-space: nowrap;
 
-  color:#a50000;
+  color: #a50000;
 
   text-shadow:
     0 -1px 0 rgba(75,0,0,.65),
@@ -103,52 +104,67 @@ body{
     0 2px 1px rgba(255,45,45,.38),
     0 3px 3px rgba(90,0,0,.12);
 
-  transform-origin:top left;
-  user-select:none;
-  will-change:transform,opacity;
+  transform-origin: top left;
+  user-select: none;
+  will-change: transform, opacity;
 }
 
-/* COLLAGE — SAME POSITIONS AS PAGE2.HTML */
+/* COLLAGE */
 
-.collage{
-  position:absolute;
-  inset:0;
-  z-index:10;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  visibility:hidden;
-  opacity:0;
-  filter:none;
-  transform:scale(1.035);
-  transform-origin:center center;
-  will-change:filter,opacity,transform;
-  pointer-events:none;
+.collage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  filter: none;
+  transform: scale(1.035);
+  transform-origin: center center;
+  will-change: filter, opacity, transform;
+  pointer-events: none;
 }
 
-.collage.is-ready{
-  visibility:visible;
+.collage.is-ready {
+  visibility: visible;
 }
 
-.tile{
-  position:absolute;
-  display:block;
-  overflow:hidden;
-  text-decoration:none;
-  cursor:default;
-  pointer-events:none;
+.collage.is-interactive {
+  pointer-events: auto;
 }
 
-.tile img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  transform:none;
-  border:0;
-  user-select:none;
-  -webkit-user-drag:none;
+.collage.is-interactive .tile {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tile:focus-visible {
+  outline: 2px solid #E60000;
+  outline-offset: -2px;
+  z-index: 30;
+}
+
+.tile {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
+  border: 0;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* TOP ROW */
@@ -191,18 +207,21 @@ body{
 .p03 img{object-position:50% 50%}
 .p04 img{object-position:50% 45%}
 .p05 img{object-position:50% 50%}
+
 .p06 img{object-position:50% 50%}
 .p07 img{object-position:50% 50%}
 .p08 img{object-position:50% 50%}
 .p09 img{object-position:50% 50%}
 .p10 img{object-position:50% 50%}
 .p11 img{object-position:50% 45%}
+
 .p12 img{object-position:50% 50%}
 .p13 img{object-position:50% 50%}
 .p14 img{object-position:50% 50%}
 .p15 img{object-fit:cover;object-position:center center}
 .p16 img{object-position:50% 50%}
 .p17 img{object-position:50% 50%}
+
 .p18 img{object-position:50% 50%}
 .p19 img{object-position:50% 50%}
 .p20 img{object-position:50% 50%}
@@ -218,100 +237,131 @@ body{
   <!-- RED OPENING SCREEN -->
 
   <section class="intro" id="intro">
+
     <div class="title-position">
-      <h1 class="intro-title" id="introTitle">INTEGUMENTS</h1>
+      <h1 class="intro-title" id="introTitle">
+        INTEGUMENTS
+      </h1>
     </div>
+
   </section>
 
   <!-- PHOTOGRAPHY COLLAGE -->
 
   <div class="collage" id="collage">
 
-    <div class="tile p01">
-      <img src="guillem.jpg" alt="Guillem" loading="eager" decoding="sync">
-    </div>
+    <!-- TOP ROW -->
 
-    <div class="tile p02">
-      <img src="body.jpg" alt="Body" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p01" href="page2-1.html" tabindex="-1">
+      <img src="guillem.jpg" alt="Guillem"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p03">
-      <img src="jamie.jpg" alt="Jamie" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p02" href="page2-2.html" tabindex="-1">
+      <img src="body.jpg" alt="Body"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p04">
-      <img src="abreale1.jpg" alt="Abreale 1" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p03" href="page2-3.html" tabindex="-1">
+      <img src="jamie.jpg" alt="Jamie"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p05">
-      <img src="light1.jpg" alt="Light 1" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p04" href="page2-4.html" tabindex="-1">
+      <img src="abreale1.jpg" alt="Abreale 1"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p06">
-      <img src="annecy.jpg" alt="Annecy" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p05" href="page2-5.html" tabindex="-1">
+      <img src="light1.jpg" alt="Light 1"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p07">
-      <img src="paris.jpg" alt="Paris" loading="eager" decoding="sync">
-    </div>
+    <!-- MIDDLE ROW -->
 
-    <div class="tile p08">
-      <img src="spiral.jpg" alt="Spiral" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p06" href="page2-6.html" tabindex="-1">
+      <img src="annecy.jpg" alt="Annecy"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p09">
-      <img src="abreale2.jpg" alt="Abreale 2" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p07" href="page2-7.html" tabindex="-1">
+      <img src="paris.jpg" alt="Paris"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p10">
-      <img src="soho.jpg" alt="Soho" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p08" href="page2-8.html" tabindex="-1">
+      <img src="spiral.jpg" alt="Spiral"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p11">
-      <img src="abreale3.jpg" alt="Abreale 3" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p09" href="page2-9.html" tabindex="-1">
+      <img src="abreale2.jpg" alt="Abreale 2"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p12">
-      <img src="abreale4.jpg" alt="Abreale 4" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p10" href="page2-10.html" tabindex="-1">
+      <img src="soho.jpg" alt="Soho"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p13">
-      <img src="poles.jpg" alt="Poles" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p11" href="page2-11.html" tabindex="-1">
+      <img src="abreale3.jpg" alt="Abreale 3"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p14">
-      <img src="light2.jpg" alt="Light 2" loading="eager" decoding="sync">
-    </div>
+    <!-- BOTTOM SECTION -->
 
-    <div class="tile p15">
-      <img src="abreale6.jpg" alt="Abreale 6" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p12" href="page2-12.html" tabindex="-1">
+      <img src="abreale4.jpg" alt="Abreale 4"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p16">
-      <img src="amsterdam.jpg" alt="Amsterdam" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p13" href="page2-13.html" tabindex="-1">
+      <img src="poles.jpg" alt="Poles"
+           loading="eager" decoding="sync">
+    </a>
 
-    <!-- BOTTOM FIVE IMAGE ASSIGNMENTS -->
+    <a class="tile p14" href="page2-14.html" tabindex="-1">
+      <img src="light2.jpg" alt="Light 2"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p17">
-      <img src="morris.jpg" alt="Morris" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p15" href="page2-15.html" tabindex="-1">
+      <img src="abreale6.jpg" alt="Abreale 6"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p18">
-      <img src="abreale5.jpg" alt="Abreale 5" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p16" href="page2-16.html" tabindex="-1">
+      <img src="amsterdam.jpg" alt="Amsterdam"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p19">
-      <img src="ice.jpg" alt="Ice" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p17" href="page2-21.html" tabindex="-1">
+      <img src="nyc.jpg" alt="NYC"
+           loading="eager" decoding="sync">
+    </a>
 
-    <div class="tile p20">
-      <img src="abreale7.jpg" alt="Abreale 7" loading="eager" decoding="sync">
-    </div>
+    <!-- BOTTOM STRIP -->
 
-    <div class="tile p21">
-      <img src="nyc.jpg" alt="NYC" loading="eager" decoding="sync">
-    </div>
+    <a class="tile p18" href="page2-17.html" tabindex="-1">
+      <img src="morris.jpg" alt="Morris"
+           loading="eager" decoding="sync">
+    </a>
+
+    <a class="tile p19" href="page2-18.html" tabindex="-1">
+      <img src="abreale5.jpg" alt="Abreale 5"
+           loading="eager" decoding="sync">
+    </a>
+
+    <a class="tile p20" href="page2-19.html" tabindex="-1">
+      <img src="ice.jpg" alt="Ice"
+           loading="eager" decoding="sync">
+    </a>
+
+    <a class="tile p21" href="page2-20.html" tabindex="-1">
+      <img src="abreale7.jpg" alt="Abreale 7"
+           loading="eager" decoding="sync">
+    </a>
 
   </div>
 
@@ -322,8 +372,11 @@ body{
 /* ELEMENTS */
 
 const collage=document.getElementById("collage");
+
 const images=[...collage.querySelectorAll("img")];
+
 const intro=document.getElementById("intro");
+
 const introTitle=document.getElementById("introTitle");
 
 /* ORIGINAL TITLE CENTERING */
@@ -332,9 +385,11 @@ let titleScale=1;
 let titleLeft=0;
 
 function fitIntroTitle(){
+
   const style=getComputedStyle(introTitle);
 
   const canvas=document.createElement("canvas");
+
   const ctx=canvas.getContext("2d");
 
   ctx.font=`
@@ -344,12 +399,14 @@ function fitIntroTitle(){
   `;
 
   const metrics=ctx.measureText("INTEGUMENTS");
+
   const letterSpacing=parseFloat(style.letterSpacing)||0;
 
   const spacingWidth=
     letterSpacing*("INTEGUMENTS".length-1);
 
   const actualLeft=metrics.actualBoundingBoxLeft;
+
   const actualRight=metrics.actualBoundingBoxRight;
 
   const visibleWidth=
@@ -368,61 +425,99 @@ function fitIntroTitle(){
   introTitle.style.left=titleLeft+"px";
 
   updateVisuals();
+
 }
 
-/* WAIT FOR EVERY FULLY DECODED PHOTOGRAPH */
+/* WAIT FOR ALL 21 PHOTOGRAPHS */
 
-async function waitForImage(img) {
-  img.loading = "eager";
-  img.decoding = "sync";
+async function waitForImage(img){
+
+  img.loading="eager";
+
+  img.decoding="sync";
 
   await img.decode();
 
-  if (!img.complete || img.naturalWidth === 0) {
-    throw new Error("Could not load " + img.src);
+  if(!img.complete || img.naturalWidth===0){
+
+    throw new Error("Could not load "+img.src);
+
   }
+
 }
 
-async function waitForAllImages() {
+async function waitForAllImages(){
 
-  for (const image of images) {
+  for(const image of images){
+
     await waitForImage(image);
+
   }
 
-  await new Promise(resolve => {
-    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  await new Promise(resolve=>{
+
+    requestAnimationFrame(()=>{
+
+      requestAnimationFrame(resolve);
+
+    });
+
   });
+
 }
 
-function showCollageLoadError(error) {
-  console.error("INTEGUMENTS collage:", error);
+/* LOADING ERROR HANDLING */
 
-  if (document.getElementById("collage-load-retry")) return;
+function showCollageLoadError(error){
 
-  const retry = document.createElement("button");
+  console.error("INTEGUMENTS collage:",error);
 
-  retry.id = "collage-load-retry";
-  retry.type = "button";
-  retry.textContent = "Images could not load. Retry";
+  if(document.getElementById("collage-load-retry"))return;
 
-  Object.assign(retry.style, {
-    position: "fixed",
-    zIndex: "10000",
-    left: "50%",
-    top: "50%",
-    transform: "translate(-50%, -50%)",
-    background: "#000",
-    color: "#fff",
-    border: "none",
-    padding: "14px 22px",
-    cursor: "pointer",
-    fontFamily: "Arial, sans-serif",
-    fontSize: "14px"
+  const retry=document.createElement("button");
+
+  retry.id="collage-load-retry";
+
+  retry.type="button";
+
+  retry.textContent="Images could not load. Retry";
+
+  Object.assign(retry.style,{
+
+    position:"fixed",
+
+    zIndex:"10000",
+
+    left:"50%",
+
+    top:"50%",
+
+    transform:"translate(-50%, -50%)",
+
+    background:"#000",
+
+    color:"#fff",
+
+    border:"none",
+
+    padding:"14px 22px",
+
+    cursor:"pointer",
+
+    fontFamily:"Arial, sans-serif",
+
+    fontSize:"14px"
+
   });
 
-  retry.addEventListener("click", () => window.location.reload());
+  retry.addEventListener("click",()=>{
+
+    window.location.reload();
+
+  });
 
   document.body.appendChild(retry);
+
 }
 
 /* ORIGINAL COLOR PALETTES */
@@ -475,6 +570,8 @@ const warmMonochrome={
   brightness:.98
 };
 
+/* ORIGINAL COLOR ORDER */
+
 const colorStages=[
   originalRed,
   blackWhite,
@@ -492,29 +589,47 @@ const colorStages=[
 const transitionDuration=2000;
 
 let transitionStart=null;
+
 let currentStage=0;
+
 let colorCycleStarted=false;
 
+/* INTERPOLATION */
+
 function lerp(a,b,t){
+
   return a+(b-a)*t;
+
 }
 
 function smoothstep(t){
+
   t=Math.max(0,Math.min(1,t));
+
   return t*t*(3-2*t);
+
 }
 
 function interpolateFilter(a,b,t){
+
   return {
+
     grayscale:lerp(a.grayscale,b.grayscale,t),
+
     sepia:lerp(a.sepia,b.sepia,t),
+
     hue:lerp(a.hue,b.hue,t),
+
     saturation:lerp(a.saturation,b.saturation,t),
+
     brightness:lerp(a.brightness,b.brightness,t)
+
   };
+
 }
 
 function filterToCSS(f){
+
   return `
     grayscale(${f.grayscale})
     sepia(${f.sepia})
@@ -522,102 +637,143 @@ function filterToCSS(f){
     saturate(${f.saturation})
     brightness(${f.brightness})
   `;
+
 }
 
 /* ORIGINAL COLOR CYCLE */
 
 function animateColors(now){
+
   if(transitionStart===null){
+
     transitionStart=now;
+
   }
 
   const elapsed=now-transitionStart;
 
   if(elapsed>=transitionDuration){
+
     const completed=Math.floor(
+
       elapsed/transitionDuration
+
     );
 
     currentStage=(
+
       currentStage+completed
+
     )%colorStages.length;
 
     transitionStart+=completed*transitionDuration;
+
   }
 
   const progress=smoothstep(
+
     (now-transitionStart)/transitionDuration
+
   );
 
   const nextStage=(
+
     currentStage+1
+
   )%colorStages.length;
 
   collage.style.filter=filterToCSS(
+
     interpolateFilter(
+
       colorStages[currentStage],
+
       colorStages[nextStage],
+
       progress
+
     )
+
   );
 
   requestAnimationFrame(animateColors);
+
 }
 
 function startColorCycle(){
+
   if(colorCycleStarted)return;
 
   colorCycleStarted=true;
+
   transitionStart=null;
+
   currentStage=0;
 
   collage.style.filter=filterToCSS(originalRed);
 
   requestAnimationFrame(animateColors);
+
 }
 
 /* ORIGINAL SMOOTH SCROLL REVEAL */
 
 let targetProgress=0;
+
 let currentProgress=0;
+
 let lastFrameTime=0;
+
 let imagesReady=false;
 
-/* PAGE HANDOFF */
-
 let handoffStarted=false;
-let handoffTimer=null;
 
 function clamp(value,min,max){
+
   return Math.max(min,Math.min(max,value));
+
 }
 
 function getScrollProgress(){
+
   const maxScroll=Math.max(
+
     1,
+
     document.documentElement.scrollHeight-
+
     window.innerHeight
+
   );
 
   return clamp(window.scrollY/maxScroll,0,1);
+
 }
 
+/* ORIGINAL SCROLL ANIMATION */
+
 function updateVisuals(){
+
+  if(handoffStarted)return;
 
   const visualProgress=imagesReady?currentProgress:0;
 
   const p=smoothstep(visualProgress);
 
   const reveal=smoothstep(
+
     clamp((p-.04)/.94,0,1)
+
   );
 
   collage.style.opacity=reveal;
 
   const collageScale=
+
     1.035-(reveal*.035);
 
   collage.style.transform=
+
     `scale(${collageScale})`;
 
   intro.style.opacity=1-reveal;
@@ -625,75 +781,91 @@ function updateVisuals(){
   const titleMove=-visualProgress*35;
 
   introTitle.style.transform=
+
     `translateY(${titleMove}px) scaleX(${titleScale})`;
 
   introTitle.style.opacity=
+
     1-smoothstep(
+
       clamp(visualProgress/.75,0,1)
+
     );
 
   const fullyRevealed=reveal>.995;
 
-  intro.style.pointerEvents=
-    fullyRevealed?"none":"auto";
+  if(!fullyRevealed || !imagesReady)return;
 
-  if(
-    fullyRevealed &&
-    imagesReady &&
-    !colorCycleStarted
-  ){
-    startColorCycle();
-  }
+  /* SEAMLESS TRANSITION — NO PAGE RELOAD */
 
-  /* HANDOFF TO THE UPDATED COLLAGE PAGE */
+  handoffStarted=true;
 
-  if(
-    fullyRevealed &&
-    imagesReady &&
-    !handoffStarted
-  ){
-    handoffStarted=true;
+  collage.style.opacity="1";
 
-    handoffTimer=setTimeout(()=>{
-      try{
-        sessionStorage.setItem(
-          "integuments-from-page1",
-          JSON.stringify({
-            time:Date.now()
-          })
-        );
-      }catch(error){}
+  collage.style.transform="none";
 
-      window.location.replace(
-        "page2.html?v=collage-layout-20261015-loadfix1"
-      );
+  intro.style.opacity="0";
 
-    },450);
-  }
+  intro.style.pointerEvents="none";
 
-  if(
-    !fullyRevealed &&
-    handoffStarted
-  ){
-    handoffStarted=false;
+  /* ACTIVATE ALL EXISTING PHOTOGRAPH LINKS */
 
-    if(handoffTimer!==null){
-      clearTimeout(handoffTimer);
-      handoffTimer=null;
-    }
-  }
+  collage.classList.add("is-interactive");
+
+  collage.querySelectorAll(".tile").forEach(tile=>{
+
+    tile.removeAttribute("tabindex");
+
+  });
+
+  /* CHANGE THE URL WITHOUT LOADING A NEW DOCUMENT */
+
+  history.replaceState(
+
+    null,
+
+    "",
+
+    "page2.html"
+
+  );
+
+  document.title="INTEGUMENTS — Photography";
+
+  /* KEEP THE COLLAGE FIXED ON SCREEN */
+
+  document.documentElement.style.overflow="hidden";
+
+  document.body.style.height="100dvh";
+
+  document.body.style.overflow="hidden";
+
+  window.scrollTo(0,0);
+
+  /* CONTINUE THE ORIGINAL COLOR ANIMATION */
+
+  startColorCycle();
+
 }
 
-/* ORIGINAL FRAME-BY-FRAME SCROLL SMOOTHING */
+/* FRAME-BY-FRAME SCROLL SMOOTHING */
 
 function render(now){
+
+  if(handoffStarted)return;
+
   if(!lastFrameTime){
+
     lastFrameTime=now;
+
   }
 
   const dt=Math.min(
+
     (now-lastFrameTime)/1000,
+
     .05
+
   );
 
   lastFrameTime=now;
@@ -701,59 +873,70 @@ function render(now){
   targetProgress=getScrollProgress();
 
   const smoothing=
+
     1-Math.exp(-dt*5.5);
 
   currentProgress+=
+
     (targetProgress-currentProgress)*smoothing;
 
   if(
+
     Math.abs(targetProgress-currentProgress)<.0001
+
   ){
+
     currentProgress=targetProgress;
+
   }
 
   updateVisuals();
 
   requestAnimationFrame(render);
+
 }
 
 /* INITIAL SCROLL POSITION */
 
 if("scrollRestoration" in history){
+
   history.scrollRestoration="manual";
+
 }
 
 window.scrollTo(0,0);
 
 targetProgress=0;
+
 currentProgress=0;
 
 /* INITIAL RENDER */
 
 fitIntroTitle();
+
 updateVisuals();
 
 document.fonts.ready.then(fitIntroTitle);
 
 window.addEventListener(
+
   "resize",
+
   fitIntroTitle
+
 );
 
-/* IMAGE PRELOADING */
+/* LOAD ALL PHOTOGRAPHS BEFORE REVEALING */
 
 waitForAllImages().then(()=>{
 
   imagesReady=true;
 
   collage.style.filter=
+
     filterToCSS(originalRed);
 
   collage.classList.add("is-ready");
-
-  if(currentProgress>=.995){
-    startColorCycle();
-  }
 
 }).catch(showCollageLoadError);
 
