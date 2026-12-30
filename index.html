@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,5 +46,46 @@
       </div>
     </a>
   </main>
+
+  <!-- PRELOAD ALL COLLAGE PHOTOGRAPHS -->
+
+  <script>
+    window.addEventListener("load", () => {
+
+      const collageFiles = [
+        "guillem.jpg",
+        "body.jpg",
+        "jamie.jpg",
+        "abreale1.jpg",
+        "light1.jpg",
+        "annecy.jpg",
+        "paris.jpg",
+        "spiral.jpg",
+        "abreale2.jpg",
+        "soho.jpg",
+        "abreale3.jpg",
+        "abreale4.jpg",
+        "poles.jpg",
+        "light2.jpg",
+        "abreale6.jpg",
+        "amsterdam.jpg",
+        "nyc.jpg",
+        "morris.jpg",
+        "abreale5.jpg",
+        "ice.jpg",
+        "abreale7.jpg"
+      ];
+
+      window.integumentsPreload = collageFiles.map(src => {
+        const image = new Image();
+        image.decoding = "async";
+        image.fetchPriority = "low";
+        image.src = src;
+        return image;
+      });
+
+    }, { once: true });
+  </script>
+
 </body>
 </html>
